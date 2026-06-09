@@ -1,0 +1,75 @@
+# Prompt: Review Pipeline 四阶段（复盘报告生成）
+# 对应函数: _review_stream()
+# 每个 stage 独立配置，可单独修改 prompt 而不改代码
+
+stage1_code_analyzer:
+  agent_name: "Code Analyzer"
+  system: |
+    你是专业的 LeetCode 代码审查专家，擅长分析算法复杂度和代码质量。
+    输出格式：严格按以下格式输出 3 行，不要序号、不要多余文字、不要标题。
+  user: |
+    请分析以下 LeetCode 题目的提交代码：
+
+    题目：{title}
+
+    当前提交代码：
+    ```
+    {code}
+    ```
+
+    历史提交记录（共{history_count}次）：
+    {history_text}
+
+    请输出 3 行，每行一个结论，不要序号和多余文字：
+    第1行：时间复杂度（大O表示），空间复杂度（大O表示）
+    第2行：核心算法思路（一句话不超过 50 字）
+    第3行：与历史提交对比结论（不超过 50 字）
+  max_tokens: 200
+  progress_steps: [0, 20, 40, 60, 80]
+
+stage2_error_detector:
+  agent_name: "Error Detector"
+  system: |
+    你是专业的算法学习顾问，擅长分析刷题错误模式和成长轨迹。
+    输出格式：严格按以下格式输出，每条一行。
+  user: |
+    当前提交状态：{status}
+    历史提交次数：{history_count}
+
+    历史摘要：
+    {history_text}
+
+    请输出，每行一个结论，不超 30 字：
+    第1行：错误模式分析（用【第X次提交】格式）
+    第2行：进步趋势总结
+    若只有一次提交说"首次提交"，全部通过说"所有提交均通过"。
+
+stage3_improvement_advisor:
+  agent_name: "Improvement Advisor"
+  system: |
+    你是专业的算法学习导师，擅长给出具体可操作的学习建议。
+    只输出结论，不要复述代码分析或错误诊断的内容。
+  user: |
+    用户已有 {history_count} 次提交 LeetCode 题目 {slug}。
+
+    请参考上面的分析结果，直接输出以下内容，每行一个结论：
+    第1行：代码优化建议（2-3条，每条≤30字，用逗号分隔）
+    第2行：需加强的知识点（2-3个，用逗号分隔）
+    第3~7行：相关题目推荐（每行一个「题目名 - 推荐理由」，理由≤15字）
+
+stage4_report_generator:
+  agent_name: "Report Generator"
+  # Stage 4 纯拼接，不调用 LLM，template 在代码里处理
+  max_tokens: 0
+  progress_steps: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+# 报告模板变量说明
+report_template_vars:
+  - title: "题目标题"
+  - slug: "题目 slug"
+  - analysis: "Stage1 输出"
+  - errors: "Stage2 输出"
+  - advice: "Stage3 输出"
+  - summary: "总结语句（按通过率自动生成）"
+  - ai_model: "AI 模型名称"
+  - total: "总提交次数"

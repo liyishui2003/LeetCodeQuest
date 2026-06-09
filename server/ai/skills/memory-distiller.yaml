@@ -1,0 +1,86 @@
+# Skill: memory-distiller（会话记忆蒸馏）
+# 对应函数: distill_session_memory()
+# 触发时机: 每次代码提交后，异步执行（非阻塞）
+
+name: memory_distiller
+display_name: "记忆蒸馏"
+description: "将本轮对话归纳为结构化持久化记忆，写入用户学习画像，跨会话保留"
+version: "1.0"
+
+parameters:
+  - name: session_id
+    type: string
+    required: true
+  - name: problem_slug
+    type: string
+    required: true
+  - name: is_pass
+    type: boolean
+    required: true
+  - name: error_type
+    type: string
+    required: false
+    default: ""
+  - name: code
+    type: string
+    required: true
+  - name: tags
+    type: string
+    required: false
+    default: ""
+    desc: "题目标签，逗号分隔；为空时从 slug 自动推断"
+
+# 生成的记忆类型
+memory_types:
+  habit:
+    desc: "用户编程习惯（偏好语言等）"
+    key: "preferred_lang"
+    confidence: 0.8
+    trigger: "每次提交都更新"
+    detect_rules:
+      python3: "def\\s+\\w+\\(self|class Solution:"
+      cpp: "#include|using namespace std|vector<"
+      java: "public class Solution|System\\.out"
+      golang: "func\\s+\\w+\\(|package main"
+      default: "python3"
+
+  mastery:
+    desc: "已掌握的知识点（AC 后写入）"
+    confidence: 0.9
+    trigger: "is_pass=True"
+    max_tags: 2
+
+  error_pattern:
+    desc: "薄弱点/错误模式（失败时写入）"
+    confidence: 0.85
+    trigger: "is_pass=False"
+    max_tags: 2
+    error_display_map:
+      "Wrong Answer": "逻辑错误"
+      "Time Limit Exceeded": "性能不足"
+      "Runtime Error": "运行时异常"
+      "Compile Error": "编译错误"
+
+# slug → tag 自动推断规则（tags 为空时使用）
+slug_tag_inference:
+  - pattern: "linked|list"
+    tag: "链表"
+  - pattern: "tree"
+    tag: "二叉树"
+  - pattern: "hash|two-sum"
+    tag: "哈希表"
+  - pattern: "window|substring"
+    tag: "滑动窗口"
+  - pattern: "binary|search"
+    tag: "二分查找"
+
+# 写入目标
+write_target:
+  endpoint: "/api/memory/batch-upsert"
+  method: POST
+  after_write: "invalidate_memory_cache"   # 写完立刻清缓存
+
+# 执行方式
+execution:
+  async: true       # 非阻塞，不影响 AI 回复 RT
+  on_error: "log and skip"   # 蒸馏失败不影响主流程

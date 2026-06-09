@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Tahoma&display=swap');
+
+/* 整体页面布局 */
+.problemPage {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  background-color: #abafb3; /* 经典的 Windows 桌面背景蓝 */
+  padding: 4px;
+  box-sizing: border-box;
+  gap: 4px;
+  overflow: hidden; /* 防止最外层滚动 */
+}
+
+/* ========== 左侧列（1/3宽度） ========== */
+.leftColumn {
+  width: 33.333%;
+  height: 100%;
+  display: flex;
+  padding: 2px;
+  box-sizing: border-box;
+}
+
+/* ========== 右侧列 ========== */
+.rightColumn {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+  box-sizing: border-box;
+  gap: 0;
+}
+
+/* ========== 右侧第一行：上传+计时器 ========== */
+.topRow {
+    width: 100%;
+    flex-shrink: 0; /* 防止被压缩 */
+    margin-bottom: -1px; /* 负边距技巧：让边框重叠，或者设为 0 */
+    z-index: 2; /* 确保上层组件压住下层 */
+    /* 不需要 padding 或 margin，让 ControlPanel 充满 */
+}
+
+/* ========== 右侧第二行：代码显示 ========== */
+.codeRow {
+  flex: 1; 
+  min-height: 0; /* 允许内部滚动 */
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* ========== 右侧第三行：提示 ========== */
+.hintRow {
+  flex-shrink: 0;
+  width: 100%;
+  margin-top: -1px; /* 负边距技巧：让边框重叠，看起来像一体 */
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+/* ========== Windows 2003 窗口样式 ========== */
+.windowBox {
+  width: 100%;
+    height: 100%;
+    background-color: #d4d0c8;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    box-shadow: 1px 1px 0 #000;
+    padding: 2px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 标题栏 */
+.titleBar {
+  background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+  height: 24px;
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #000000;
+  flex-shrink: 0;
+}
+
+.titleText {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* ========== 题目内容区域 ========== */
+.contentArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  background: #ffffff;
+  font-size: 11px;
+  color: #000000;
+}
+
+.problemHeader {
+  font-weight: bold;
+  font-size: 12px;
+  color: #000000;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d4d0c8;
+}
+
+.section {
+  margin-bottom: 16px;
+}
+
+.label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #000000;
+}
+
+.text {
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #000000;
+}
+
+/* ========== 代码显示区域 ========== */
+.codeArea {
+  flex: 1;
+  overflow-y: auto;
+  background: #ffffff;
+  padding: 10px;
+}
+
+.codeText {
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #000000;
+  margin: 0;
+  line-height: 1.4;
+  white-space: pre-wrap;
+}
+
+/* ========== 提示区域 ========== */
+.hintContent {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  height: 100%;
+  gap: 20px;
+}
+
+.hintLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bulbIcon {
+  font-size: 42px;
+  color: #888888;
+  filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+.hintLabel {
+  font-size: 14px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.hintRight {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wisdomLabel {
+  font-size: 10px;
+  font-weight: bold;
+  color: #000000;
+  letter-spacing: 0.5px;
+}
+
+.wisdomText {
+  font-size: 12px;
+  color: #000000;
+  font-style: italic;
+}
+
+/* ========== Windows 2003 风格滚动条 ========== */
+.contentArea::-webkit-scrollbar,
+.codeArea::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+.contentArea::-webkit-scrollbar-track,
+.codeArea::-webkit-scrollbar-track {
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+.contentArea::-webkit-scrollbar-thumb,
+.codeArea::-webkit-scrollbar-thumb {
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+.contentArea::-webkit-scrollbar-thumb:hover,
+.codeArea::-webkit-scrollbar-thumb:hover {
+  background: #c0c0c0;
+}
+
+.contentArea::-webkit-scrollbar-button,
+.codeArea::-webkit-scrollbar-button {
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+  height: 16px;
+  width: 16px;
+}
+
+/* 滚动条箭头 */
+.contentArea::-webkit-scrollbar-button:vertical:decrement,
+.codeArea::-webkit-scrollbar-button:vertical:decrement {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M8 5 L4 9 L12 9 Z" fill="%23000000"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.contentArea::-webkit-scrollbar-button:vertical:increment,
+.codeArea::-webkit-scrollbar-button:vertical:increment {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M8 11 L4 7 L12 7 Z" fill="%23000000"/></svg>');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ========== RAG 控制卡片 ========== */
+.ragToggleWrapper {
+  width: 250px;
+  flex-shrink: 0;
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: 1px 1px 0 #000;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.ragToggleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ragToggleLabel {
+  font-size: 11px;
+  font-weight: bold;
+  color: #000000;
+  letter-spacing: 0.2px;
+}
+
+.ragStatusBadge {
+  font-size: 10px;
+  font-weight: bold;
+  padding: 1px 6px;
+  border: 1px solid #808080;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.ragStatusChecking {
+  color: #444;
+  background: #f0f0f0;
+}
+
+.ragStatusVector {
+  color: #333;
+  background: #e0e0e0;
+}
+
+.ragStatusFallback {
+  color: #555;
+  background: #e8e8e8;
+}
+
+.ragStatusOffline {
+  color: #666;
+  background: #f0f0f0;
+}
+
+.ragToggleActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ragToggleBtn {
+  position: relative;
+  width: 88px;
+  height: 24px;
+  border: 1px solid #808080;
+  background: #f0f0f0;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.ragToggleOn {
+  background: #333333;
+  border-color: #222222;
+}
+
+.ragToggleOff {
+  background: #b7b7b7;
+  border-color: #8e8e8e;
+}
+
+.ragToggleBtn:disabled {
+  background: #d0d0d0;
+  border-color: #a0a0a0;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.ragToggleThumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border: 1px solid #666;
+  transition: left 0.2s ease;
+}
+
+.ragToggleOn .ragToggleThumb {
+  left: 66px;
+}
+
+.ragToggleText {
+  font-size: 11px;
+  color: #fff;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.ragToggleOff .ragToggleText {
+  color: #222;
+}
+
+.ragRefreshBtn {
+  width: 24px;
+  height: 24px;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  background: #d4d0c8;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: bold;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ragRefreshBtn:active {
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.ragStatusText {
+  font-size: 10px;
+  color: #555;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 死磕模式：顶部状态条（不遮挡内容） ── */
+.grindStatusBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: linear-gradient(90deg, #444444 0%, #333333 100%);
+  border-bottom: 1px solid #666666;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 6px;
+  z-index: 9998;
+  pointer-events: none; /* 不拦截鼠标事件 */
+  box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+}
+
+.grindStatusIcon {
+  font-size: 12px;
+}
+
+.grindStatusLabel {
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #cccccc;
+  letter-spacing: 0.5px;
+}
+
+.grindStatusDivider {
+  color: #88888888;
+  font-size: 10px;
+}
+
+.grindStatusTime {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.grindStatusTip {
+  font-family: 'Tahoma', sans-serif;
+  font-size: 10px;
+  color: #999999;
+}
+
+/* 被拦截时的提示气泡 */
+.grindWarning {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #eeeeee;
+  border: 2px solid #666666;
+  border-top:    1px solid #ffffff;
+  border-left:   1px solid #ffffff;
+  border-right:  1px solid #808080;
+  border-bottom: 1px solid #808080;
+  padding: 8px 14px;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333333;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.35);
+  z-index: 100000;
+  white-space: nowrap;
+  animation: grindWarnFade 3s ease-in-out forwards;
+}
+
+@keyframes grindWarnFade {
+  0%   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  70%  { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(6px); }
+}
+
+.bottomPanelWrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.bottomPanelWrapper > * {
+  flex: 1;
+}
+
+/* 底部面板容器：撑满垂直 SplitPane 底部区域 */
+.bottomPane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 提交历史行 */
+.historyRow {
+  flex-shrink: 0;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Build/Output 终端行：占据剩余空间 */
+.terminalRow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+/* 底部按钮栏 */
+.bottomToolRow {
+  flex-shrink: 0;
+  width: 100%;
+}
+
+/* 垂直 SplitPane 自身：不依赖 height:100%，用 flex 撑满 */
+.vertSplitPane {
+  flex: 1;
+  min-height: 0;
+}

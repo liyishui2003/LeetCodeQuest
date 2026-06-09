@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>LeetCodeQuest 系统架构图</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f1117;
+      font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #e2e8f0;
+      font-size: 22px;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      color: #718096;
+      font-size: 13px;
+      margin-bottom: 32px;
+    }
+    .mermaid {
+      background: #1a1d27;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+      max-width: 1100px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚔️ LeetCodeQuest 系统架构</h1>
+  <p class="subtitle">三层架构 · Electron + Node.js Express + Python FastAPI</p>
+
+  <div class="mermaid">
+flowchart TB
+    %% ─────────────────────────────────────────
+    %% 表示层
+    %% ─────────────────────────────────────────
+    subgraph PRES["🖥️  表示层 Presentation Layer"]
+        direction LR
+        subgraph ELECTRON["Electron 主进程"]
+            E1["窗口 & 菜单管理"]
+            E2["子进程生命周期\nspawn Express / Python"]
+            E3["GrindLock 死磕模式\n拦截关闭事件"]
+            E4["IPC 消息分发\nipcMain"]
+        end
+        subgraph REACT["React 渲染进程"]
+            R1["🗺️ HomePage\n题目技能树地图"]
+            R2["📝 ProblemPage\n代码编辑器 + 提交"]
+            R3["📊 DashboardPage\n学习统计 & 热力图"]
+            R4["🔄 ReviewPage\n流式复盘报告"]
+            R5["⚠️ WrongProblemPage\n错题本"]
+            R6["📒 NotesCenter\n笔记中心"]
+            R7["⚙️ SettingsPage\n凭证 / 邮件 / 头像"]
+        end
+        ELECTRON -- "IPC (nodeIntegration)" --- REACT
+    end
+
+    %% ─────────────────────────────────────────
+    %% 应用服务层
+    %% ─────────────────────────────────────────
+    subgraph SERVICE["⚙️  应用服务层 Service Layer"]
+        direction TB
+        subgraph EXPRESS["Node.js Express  :4000"]
+            direction TB
+            EX1["题目 CRUD & 技能树\n拓扑解锁 / 标签筛选 / 用户导题"]
+            EX2["提交代理\nPOST /api/submit → LeetCode CN\n轮询 /api/check 写错误日志"]
+            EX3["学习统计\n提交记录 / AC曲线 / 热力图\nStreak & 成就 / 最佳用时"]
+            EX4["记忆索引 API\nGET /memory/index\nPOST /memory/batch-upsert"]
+            EX5["AI 透传 & 流式\nPOST /ai/chat → FastAPI\nPOST /review/generate SSE"]
+            EX6["设置 & 凭证\n.env 热重载 / 邮件 SMTP\nnode-cron 定时提醒"]
+        end
+
+        subgraph FASTAPI["Python FastAPI (uvicorn)  :8000"]
+            direction TB
+            subgraph LANGGRAPH["LangGraph 状态机"]
+                LG1["① tool_selector\n规则驱动选工具"]
+                LG2["② tool_executor\n并行执行工具"]
+                LG3["③ compile_error\n编译错误修复"]
+                LG4["④ debugger\nWA / TLE 引导"]
+                LG5["⑤ reviewer\nAC 后复盘报告"]
+                LG6["⑥ adversary\n对抗验证 fast-path"]
+                LG7["⑦ refiner\n指摘驱动精炼"]
+                LG1 --> LG2
+                LG2 --> LG3 & LG4 & LG5
+                LG3 & LG4 & LG5 --> LG6
+                LG6 -->|fail| LG7
+                LG7 --> LG6
+            end
+
+            subgraph TOOLS["Tool Use 工具层"]
+                T1["🔍 analyze_complexity\n循环嵌套 → O(n) 推断"]
+                T2["🛡️ check_edge_cases\n边界覆盖静态检测"]
+                T3["📚 search_knowledge_base\nHybrid RAG 检索"]
+                T4["🧠 get_user_error_pattern\nHTTP → Express 错误统计"]
+                T5["✍️ check_style\n命名/嵌套/函数长度审查"]
+            end
+
+            subgraph MEMORY["分层记忆管理"]
+                M1["SESSION_MEMORY\n进程内会话历史\n滑动窗口裁剪"]
+                M2["Microcompact\n写入时压缩 < 20 token"]
+                M3["MemoryIndex\nTTL 缓存画像\nHTTP 拉取 Express"]
+                M4["distill_session_memory\n每次提交后异步蒸馏\nhabit / mastery / error_pattern"]
+            end
+
+            subgraph RAG["混合 RAG 检索层"]
+                RAG1["BM25 (rank-bm25)\n关键词统计检索"]
+                RAG2["向量检索\ncosine similarity"]
+                RAG3["RRF 融合\n倒数排名融合 k=60"]
+                RAG4["关键词兜底\nFALLBACK_KB"]
+                RAG1 & RAG2 --> RAG3
+            end
+
+            LANGGRAPH --> TOOLS
+            LANGGRAPH --> MEMORY
+            TOOLS --> RAG
+        end
+    end
+
+    %% ─────────────────────────────────────────
+    %% 数据层
+    %% ─────────────────────────────────────────
+    subgraph DATA["🗄️  数据层 Data Layer"]
+        direction LR
+        subgraph SQLITE["SQLite  leetcode.db"]
+            DB1["problems\n题目元数据 + 位置 + 来源"]
+            DB2["user_progress\n做题状态 / completed_at"]
+            DB3["submissions\n提交历史 + 判题结果"]
+            DB4["user_memory\nhabit / mastery / error_pattern"]
+            DB5["user_error_log\n错误类型 + 标签"]
+            DB6["problem_notes\n笔记内容"]
+            DB7["user_settings\n番茄钟 / SMTP / 头像"]
+        end
+        subgraph VECSTORE["知识库  kb_vectors.json"]
+            KB1["50道算法知识文档"]
+            KB2["稠密向量嵌入"]
+            KB3["BM25 内存索引\n启动时构建"]
+        end
+    end
+
+    %% ─────────────────────────────────────────
+    %% 外部服务
+    %% ─────────────────────────────────────────
+    subgraph EXT["☁️  外部服务"]
+        EXT1["LeetCode CN\nleetcode.cn\nGraphQL + 提交代理"]
+        EXT2["阿里云 DashScope\nqwen-plus LLM 推理\ntext_embedding_v1 向量化"]
+        EXT3["QQ 邮箱 SMTP\nsmtp.qq.com:465\n每日定时提醒"]
+    end
+
+    %% ─────────────────────────────────────────
+    %% 连接关系
+    %% ─────────────────────────────────────────
+    REACT -- "REST API\nHTTP :4000" --> EXPRESS
+    REACT -- "SSE 流式\n复盘报告" --> EX5
+    E2 -- "spawn 子进程" --> EXPRESS
+    E2 -- "spawn 子进程" --> FASTAPI
+    EXPRESS -- "HTTP :8000\ntimeout 90s" --> FASTAPI
+    EXPRESS -- "HTTP 记忆读写\nbatch-upsert" --> SQLITE
+    EXPRESS -- "SQLite3 读写" --> SQLITE
+    FASTAPI -- "HTTP 记忆蒸馏\n& 错误模式查询" --> EXPRESS
+    FASTAPI -- "加载向量 &\n构建BM25索引" --> VECSTORE
+    EX2 -- "Cookie + CSRF\n代理提交" --> EXT1
+    RAG2 -- "Embedding API\n向量化查询词" --> EXT2
+    LANGGRAPH -- "DashScope SDK\nLLM 推理调用" --> EXT2
+    EX6 -- "nodemailer\nSMTP" --> EXT3
+
+    %% ─────────────────────────────────────────
+    %% 样式
+    %% ─────────────────────────────────────────
+    classDef presNode fill:#1e3a5f,stroke:#3b82f6,color:#bfdbfe,rx:6
+    classDef serviceNode fill:#1a3d2b,stroke:#22c55e,color:#bbf7d0,rx:6
+    classDef dataNode fill:#2d1f3d,stroke:#a855f7,color:#e9d5ff,rx:6
+    classDef extNode fill:#3d2010,stroke:#f97316,color:#fed7aa,rx:6
+    classDef lgNode fill:#0f2d1f,stroke:#34d399,color:#a7f3d0,rx:6
+
+    class E1,E2,E3,E4,R1,R2,R3,R4,R5,R6,R7 presNode
+    class EX1,EX2,EX3,EX4,EX5,EX6,T1,T2,T3,T4,T5,M1,M2,M3,M4,RAG1,RAG2,RAG3,RAG4 serviceNode
+    class LG1,LG2,LG3,LG4,LG5,LG6,LG7 lgNode
+    class DB1,DB2,DB3,DB4,DB5,DB6,DB7,KB1,KB2,KB3 dataNode
+    class EXT1,EXT2,EXT3 extNode
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      flowchart: {
+        curve: 'basis',
+        nodeSpacing: 40,
+        rankSpacing: 60,
+        padding: 20,
+      },
+      themeVariables: {
+        primaryColor: '#1e3a5f',
+        primaryTextColor: '#e2e8f0',
+        primaryBorderColor: '#3b82f6',
+        lineColor: '#4a5568',
+        secondaryColor: '#1a3d2b',
+        tertiaryColor: '#2d1f3d',
+        background: '#1a1d27',
+        mainBkg: '#1a1d27',
+        nodeBorder: '#4a5568',
+        clusterBkg: '#16192a',
+        titleColor: '#e2e8f0',
+        edgeLabelBackground: '#1a1d27',
+        fontFamily: 'Segoe UI, PingFang SC, sans-serif',
+      }
+    });
+  </script>
+</body>
+</html>

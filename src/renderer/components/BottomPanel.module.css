@@ -1,0 +1,203 @@
+/* ================= 整体容器 ================= */
+.panelContainer {
+  width: 100%;
+  height: 42px; /* 固定高度，类似状态栏 */
+  background-color: #d4d0c8;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  box-sizing: border-box;
+  gap: 8px; /* 组件间距 */
+
+  /* 3D 凸起边框 */
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: 1px 1px 0 #000000;
+}
+
+/* ================= 左侧：Hint 按钮 ================= */
+.hintSection {
+  flex-shrink: 0;
+}
+
+.hintBtn {
+  height: 28px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #d4d0c8;
+  cursor: pointer;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #000;
+  
+  /* 按钮凸起效果 */
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: 1px 1px 0 #000;
+}
+
+.hintBtn:active {
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  box-shadow: none;
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+.bulbIcon {
+  color: #888888;
+  font-size: 14px;
+}
+
+/* ================= 中间留白（原 DAILY WISDOM 区域已移除） ================= */
+.toolbarSpacer {
+  flex: 1;
+  min-width: 8px;
+}
+
+/* ================= 右侧：Back 按钮 ================= */
+.backSection {
+  flex-shrink: 0;
+}
+
+.backBtn {
+  height: 28px;
+  padding: 0 16px; /* 稍微宽一点 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #d4d0c8;
+  cursor: pointer;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #000;
+  
+  /* 按钮凸起效果 */
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: 1px 1px 0 #000;
+}
+
+.backBtn:active {
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  box-shadow: none;
+  padding-top: 1px;
+  padding-left: 1px;
+}
+
+/* ... 保持 Modal 样式不变 ... */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalWindow {
+  width: 300px;
+  background-color: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: 2px 2px 0 #000;
+  display: flex;
+  flex-direction: column;
+  padding: 2px;
+}
+
+.modalTitleBar {
+  height: 18px;
+  background: linear-gradient(90deg, #2a2a2a 0%, #1a1a1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+
+.modalTitle {
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  font-family: 'Tahoma', sans-serif;
+}
+
+.modalCloseBtn {
+  width: 14px;
+  height: 14px;
+  background: #d4d0c8;
+  border: 1px solid #fff;
+  border-bottom-color: #404040;
+  border-right-color: #404040;
+  font-size: 10px;
+  line-height: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.modalContent {
+  padding: 10px 14px 14px 14px;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 12px;
+  text-align: center;
+}
+
+.modalIcon {
+  font-size: 24px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.modalBtn {
+  min-width: 60px;
+  padding: 4px 10px;
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  box-shadow: 1px 1px 0 #000;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.modalBtn:active {
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}

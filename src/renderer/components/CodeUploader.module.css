@@ -1,0 +1,68 @@
+.uploaderWrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  font-family: 'Tahoma', sans-serif;
+}
+
+/* 模拟的输入框：白底，凹陷边框 */
+.fakeInput {
+  flex: 1;
+  height: 24px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+  /* Input 的 Sunken 3D 边框 */
+  border-top: 2px solid #404040;   /* 上深灰 */
+  border-left: 2px solid #404040;  /* 左深灰 */
+  border-right: 2px solid #d4d0c8; /* 右浅灰 */
+  border-bottom: 2px solid #d4d0c8;/* 下浅灰 */
+  /* 外圈微调 */
+  box-shadow: 1px 1px 0 #ffffff; 
+}
+
+/* 模拟的按钮：灰底，凸起边框 */
+.retroButton {
+  height: 24px;
+  padding: 0 12px;
+  background-color: #d4d0c8;
+  color: #000000;
+  font-size: 11px;
+  font-family: 'Tahoma', sans-serif;
+  cursor: pointer;
+  outline: none;
+  
+  /* Button 的 Raised 3D 边框 */
+  border-top: 2px solid #ffffff;   /* 上白高光 */
+  border-left: 2px solid #ffffff;  /* 左白高光 */
+  border-right: 2px solid #404040; /* 右黑阴影 */
+  border-bottom: 2px solid #404040;/* 下黑阴影 */
+  
+  /* 按下时的效果会在 active 伪类处理，这里加个外阴影增加立体感 */
+  box-shadow: 1px 1px 0 #000000; 
+}
+
+/* 按钮按下状态：变成凹陷 */
+.retroButton:active {
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: none;
+  padding-top: 2px;     /* 模拟文字下沉 */
+  padding-left: 13px;   /* 模拟文字右移 */
+}
+
+.retroButton:focus {
+  /* Windows 经典虚线框 */
+  outline: 1px dotted #000000;
+  outline-offset: -4px;
+}

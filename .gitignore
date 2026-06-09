@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Build Output
+dist/
+*.exe
+*.dmg
+*.AppImage
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+server/ai/ai_debug.log
+
+# Backup Files
+*.bak
+*.orig
+
+# Docs (keep design docs, remove binary docs)
+*.docx
+*.xlsx

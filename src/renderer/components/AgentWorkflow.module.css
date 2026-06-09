@@ -1,0 +1,185 @@
+.workflowContainer {
+  background-color: #d4d0c8;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: 1px 1px 0 #000;
+  padding: 12px;
+  
+  /* ✅ 新增：限制最大高度并添加滚动 */
+  max-height: 450px;
+  min-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  
+  /* ✅ 新增：flex布局 */
+  display: flex;
+  flex-direction: column;
+}
+
+.workflowTitle {
+  font-size: 14px;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0; /* ✅ 新增：防止标题被压缩 */
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d4d0c8;
+  border-top-color: #000000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.agentGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1; /* ✅ 新增：填充剩余空间 */
+  min-height: 0; /* ✅ 新增：允许收缩 */
+}
+
+.agentCard {
+  background-color: #ffffff;
+  border: 1px solid #808080;
+  padding: 12px;
+  position: relative;
+  flex-shrink: 0; /* ✅ 新增：防止卡片被压缩 */
+}
+
+.agentHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.agentIcon {
+  font-size: 20px;
+}
+
+.agentName {
+  flex: 1;
+  font-size: 12px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.statusBadge {
+  font-size: 9px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.progressBar {
+  height: 18px;
+  background-color: #ffffff;
+  border: 1px solid #808080;
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.progressFill {
+  height: 100%;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progressText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  font-weight: bold;
+  color: #000000;
+  text-shadow: 0 0 2px #ffffff;
+}
+
+.thoughtBox {
+  background-color: #f5f5f5;
+  border: 1px solid #cccccc;
+  padding: 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  border-radius: 2px;
+  
+  /* ✅ 新增：限制思考框的最大高度 */
+  max-height: 100px;
+  overflow-y: auto;
+}
+
+.thoughtLabel {
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 4px;
+}
+
+.thoughtText {
+  color: #000000;
+  font-style: italic;
+  word-wrap: break-word; /* ✅ 新增：防止长文本溢出 */
+}
+
+.connector {
+  text-align: center;
+  font-size: 20px;
+  color: #000000;
+  margin: 4px 0;
+}
+
+/* ✅ 新增：Windows 2003 风格滚动条 */
+.workflowContainer::-webkit-scrollbar {
+  width: 16px;
+}
+
+.workflowContainer::-webkit-scrollbar-track {
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+.workflowContainer::-webkit-scrollbar-thumb {
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+.workflowContainer::-webkit-scrollbar-thumb:hover {
+  background: #c0c0c0;
+}
+
+/* ✅ 新增：思考框滚动条 */
+.thoughtBox::-webkit-scrollbar {
+  width: 12px;
+}
+
+.thoughtBox::-webkit-scrollbar-track {
+  background: #eeeeee;
+}
+
+.thoughtBox::-webkit-scrollbar-thumb {
+  background: #cccccc;
+  border-radius: 6px;
+}
+
+.thoughtBox::-webkit-scrollbar-thumb:hover {
+  background: #bbbbbb;
+}

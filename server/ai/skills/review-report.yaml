@@ -1,0 +1,86 @@
+# Skill: review-report（四阶段复盘报告生成）
+# 对应函数: _review_stream()
+# 触发入口: POST /api/review/generate
+
+name: review_report
+display_name: "复盘报告生成"
+description: "四阶段 Pipeline，分析代码质量、错误模式、改进建议，生成结构化复盘报告"
+version: "1.0"
+
+parameters:
+  - name: problemSlug
+    type: string
+    required: true
+  - name: problemTitle
+    type: string
+    required: false
+    default: ""
+  - name: currentCode
+    type: string
+    required: false
+    default: ""
+  - name: currentStatus
+    type: string
+    required: false
+    default: "Unknown"
+  - name: historySubmissions
+    type: array
+    required: false
+    default: []
+    desc: "历史提交记录列表，每项含 status/submitted_at/language/runtime/memory"
+
+# 四个子阶段（顺序执行，前一阶段输出作为后一阶段输入）
+pipeline:
+  - stage: 1
+    id: code_analyzer
+    agent_name: "Code Analyzer"
+    desc: "分析代码复杂度、算法思路、与历史提交对比"
+    prompt_key: "stage1_code_analyzer"   # 对应 review_stages.yaml 里的 key
+    output_var: "analysis"
+    progress_steps: [0, 20, 40, 60, 80]
+
+  - stage: 2
+    id: error_detector
+    agent_name: "Error Detector"
+    desc: "检测错误模式和进步趋势"
+    prompt_key: "stage2_error_detector"
+    output_var: "errors"
+    input_vars: []
+    progress_steps: [0, 25, 50, 75]
+
+  - stage: 3
+    id: improvement_advisor
+    agent_name: "Improvement Advisor"
+    desc: "生成可操作的学习建议和题目推荐"
+    prompt_key: "stage3_improvement_advisor"
+    output_var: "advice"
+    input_vars: ["analysis", "errors"]
+    progress_steps: [0, 30, 60, 90]
+
+  - stage: 4
+    id: report_generator
+    agent_name: "Report Generator"
+    desc: "拼接最终 Markdown 报告，逐行 SSE 流式输出"
+    prompt_key: "stage4_report_generator"
+    output_var: "report"
+    input_vars: ["analysis", "errors", "advice"]
+    progress_steps: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+
+# 总结语自动生成规则（Stage 4 使用）
+summary_rules:
+  - condition: "total == 0"
+    text: "这是你的首次提交。建议先理解题目要求，掌握算法思路后再编码。"
+  - condition: "total == 1"
+    text: "你已有1次提交记录。继续保持，注重代码质量和边界处理。"
+  - condition: "ac_count == total and total > 1"
+    text: "优秀！你的{total}次提交全部通过。建议挑战更高难度或优化现有解法。"
+  - condition: "default"
+    text: "你已完成{total}次提交，{ac_count}次通过，{fail_count}次失败。从错误中学习是进步最快的方式。"
+
+# 输出格式
+output:
+  type: SSE
+  event_types:
+    - agent_update    # 阶段进度更新
+    - report_chunk    # 报告内容分行输出
+    - complete        # 全部完成信号

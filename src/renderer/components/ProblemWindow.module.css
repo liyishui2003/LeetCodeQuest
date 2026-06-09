@@ -1,0 +1,341 @@
+@import url('https://fonts.googleapis.com/css2?family=Tahoma:wght@700&display=swap');
+
+/* ================= 整体窗口框架 ================= */
+.windowFrame {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #d4d0c8; /* 经典的 Win2003 灰色 */
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  
+  /* 外层 3D 边框：左上白，右下黑，模拟突起 */
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #404040;
+  border-bottom: 1px solid #404040;
+  
+  /* 内层边框带来的厚度感 */
+  padding: 3px;
+  box-shadow: 1px 1px 0 #000000; /* 最外圈的黑色阴影 */
+  box-sizing: border-box;
+}
+
+/* ================= 标题栏 ================= */
+.titleBar {
+  height: 20px; /* 经典高度 18-22px */
+  background: linear-gradient(90deg, #2a2a2a 0%, #1a1a1a 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  margin-bottom: 3px;
+  flex-shrink: 0;
+}
+
+.titleLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.windowIcon {
+  color: #ffffff;
+  font-size: 14px;
+  /* 图标阴影，增加立体感 */
+  filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.4));
+}
+
+.titleText {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+}
+
+/* ================= 窗口按钮 (最小/最大/关闭) ================= */
+.windowControls {
+  display: flex;
+  gap: 2px;
+}
+
+.controlBtn {
+  width: 16px;
+  height: 14px;
+  background: #d4d0c8;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default; /* 复古系统通常不是手型光标 */
+  
+  /* 按钮的 3D 边框 */
+  box-shadow: 
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #404040,
+    1px 1px 0 #000000; 
+}
+
+.controlBtn:active {
+  box-shadow: 
+    inset 1px 1px 0 #404040,
+    inset -1px -1px 0 #ffffff;
+}
+
+/* 按钮内部图标绘制 */
+.btnIconMin {
+  width: 6px;
+  height: 2px;
+  background: #000;
+  margin-top: 4px;
+}
+
+.btnIconMax {
+  width: 8px;
+  height: 7px;
+  border-top: 2px solid #000;
+  border: 1px solid #000;
+  border-top-width: 2px;
+}
+
+.btnIconClose {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+  margin-left: 1px;
+}
+
+/* ================= Tab 切换栏 ================= */
+.tabBar {
+  display: flex;
+  flex-shrink: 0;
+  background: #d4d0c8;
+  border-bottom: 1px solid #808080;
+  gap: 2px;
+  padding: 3px 3px 0;
+}
+
+.tab {
+  height: 22px;
+  padding: 0 10px;
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #000;
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  background: #e8e4dc;
+}
+
+.tabActive {
+  background: #ffffff;
+  color: #000000;
+  border-top: 2px solid #666666;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #ffffff;
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+}
+
+/* ================= 笔记区域 ================= */
+.noteWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.timerBar {
+  flex-shrink: 0;
+  height: 24px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 8px;
+  border-bottom: 1px solid #404040;
+}
+
+.timerDisplay {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: bold;
+  color: #00ff44;
+  letter-spacing: 2px;
+  text-shadow: 0 0 6px #00ff44;
+}
+
+.timerBest {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #aaaaaa;
+  letter-spacing: 1px;
+}
+
+.noteTitleRow {
+  flex-shrink: 0;
+  height: 20px;
+  background: linear-gradient(90deg, #2a2a2a 0%, #1a1a1a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.noteSaveStatus {
+  font-size: 10px;
+  color: #aaaaaa;
+  font-weight: normal;
+}
+
+.noteTextarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: #fffff8;
+  font-family: 'Tahoma', 'Microsoft YaHei', sans-serif;
+  font-size: 12px;
+  color: #000;
+  padding: 8px 10px;
+  line-height: 1.7;
+  min-height: 0;
+}
+
+.noteTextarea::placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+/* ================= 内容包裹层 ================= */
+.contentWrapper {
+  flex: 1;
+  position: relative;
+  background: #ffffff;
+  
+  /* 内容区的凹陷边框效果 (Sunken Border) */
+  border-top: 1px solid #404040;
+  border-left: 1px solid #404040;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  
+  overflow: hidden; /* 确保内容不溢出边框 */
+}
+
+.contentScrollArea {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  
+  /* 全局字体样式 */
+  color: #000000;
+  font-size: 12px;
+  font-weight: 700; /* 根据要求加粗 */
+  line-height: 1.5;
+}
+
+/* ================= 文本样式细节 ================= */
+.problemHeader {
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.textBlock {
+  margin-bottom: 16px;
+  white-space: pre-wrap;
+}
+
+.exampleBlock {
+  margin-bottom: 16px;
+}
+
+.indent {
+  padding-left: 14px;
+}
+
+.bulletList {
+  padding-left: 18px;
+  margin: 0;
+}
+
+/* ================= 复古滚动条 (Webkit) ================= */
+
+/* 1. 滚动条整体宽度 */
+.contentScrollArea::-webkit-scrollbar {
+  width: 17px;
+}
+
+/* 2. 滚动条轨道 (Track) - 没滑到的地方有阴影 */
+.contentScrollArea::-webkit-scrollbar-track {
+  background-color: #e0e0e0; /* 比滑块稍亮或带点纹理 */
+  /* 这里的 inset shadow 模拟了轨道的凹陷感 */
+  box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #ffffff; 
+}
+
+/* 3. 滚动条滑块 (Thumb) - 凸起质感 */
+.contentScrollArea::-webkit-scrollbar-thumb {
+  background-color: #d4d0c8;
+  /* 3D 凸起效果 */
+  box-shadow: 
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #404040;
+  border: 1px solid #d4d0c8; /* 防止阴影重叠 */
+}
+
+/* 4. 滚动条两端的按钮 (Buttons) */
+.contentScrollArea::-webkit-scrollbar-button {
+  display: block;
+  height: 17px;
+  width: 17px;
+  background-color: #d4d0c8;
+  /* 按钮凸起效果 */
+  box-shadow: 
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #404040;
+}
+
+/* 向上箭头图标 (SVG Base64) */
+.contentScrollArea::-webkit-scrollbar-button:vertical:decrement {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 5 L4 9 L12 9 Z' fill='black'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 向下箭头图标 */
+.contentScrollArea::-webkit-scrollbar-button:vertical:increment {
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 11 L4 7 L12 7 Z' fill='black'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 滚动条角落 */
+.contentScrollArea::-webkit-scrollbar-corner {
+  background: #d4d0c8;
+}

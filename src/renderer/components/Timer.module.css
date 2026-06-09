@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Courier+Prime:wght@700&display=swap');
+
+.timerContainer {
+  /* 容器样式：模拟嵌入面板的凹槽 */
+  background-color: #d4d0c8;
+  padding: 2px;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  display: inline-block;
+}
+
+.screen {
+  /* 屏幕主体：纯黑背景 */
+  background-color: #000000;
+  padding: 4px 12px;
+  min-width: 80px;
+  text-align: center;
+  
+  /* 屏幕的内陷边框效果 (Sunken Edge) */
+  border-top: 2px solid #808080;    /* 上暗 */
+  border-left: 2px solid #808080;   /* 左暗 */
+  border-right: 2px solid #ffffff;  /* 右亮 */
+  border-bottom: 2px solid #ffffff; /* 下亮 */
+  
+  /* 字体样式：复古红色 LED */
+  color: #ff0000;
+  font-family: 'Courier New', Courier, monospace; /* 或者 'VT323' 如果引入了像素字体 */
+  font-size: 24px;
+  font-weight: 900; /* 极粗 */
+  letter-spacing: 2px;
+  line-height: 1;
+  
+  /* LED 发光效果 */
+  text-shadow: 
+    0 0 2px rgba(255, 0, 0, 0.8),
+    0 0 4px rgba(255, 0, 0, 0.5);
+}

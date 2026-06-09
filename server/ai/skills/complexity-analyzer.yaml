@@ -1,0 +1,68 @@
+# Skill: complexity-analyzer（复杂度静态分析）
+# 对应工具函数: tool_analyze_complexity()
+# 触发条件: 有代码时默认调用（规则1）
+
+name: analyze_complexity
+display_name: "复杂度分析"
+description: "静态分析代码的时间和空间复杂度，基于循环嵌套层数、哈希结构和递归检测"
+version: "1.0"
+
+parameters:
+  - name: code
+    type: string
+    required: true
+    desc: "待分析的代码字符串"
+  - name: language
+    type: string
+    required: false
+    default: "python3"
+    desc: "代码语言，影响关键词检测规则"
+    allowed_values: ["python3", "cpp", "java", "golang", "javascript"]
+
+output_schema:
+  tool: string
+  time_complexity: string   # 如 O(n), O(n²), O(log n)
+  space_complexity: string  # 如 O(1), O(n)
+  loop_depth: integer       # 总循环数
+  uses_hash: boolean
+  uses_recursion: boolean
+  details: string           # 人类可读的检测摘要
+
+# 检测规则（供维护参考，实际执行在 Python 代码里）
+detection_rules:
+  loop_count:
+    patterns: ["\\bfor\\b", "\\bwhile\\b"]
+    desc: "统计循环关键词总数"
+
+  nested_loop:
+    pattern: "for.*\\n.*for|while.*\\n.*for|for.*\\n.*while"
+    flags: DOTALL
+    desc: "检测多行嵌套循环（连续两个循环且内层缩进更深）"
+
+  recursion:
+    method: "函数内部调用自身（def 定义的函数名再次出现于函数体内）"
+
+  hash_structures:
+    pattern: "\\bdict\\b|\\{\\}|\\bset\\b|\\bdefaultdict\\b|HashMap|unordered_map|HashSet"
+    desc: "检测哈希/集合数据结构使用"
+
+# 复杂度推断逻辑（供维护参考）
+complexity_inference:
+  - condition: "loop_count=0 and no_recursion"
+    time: "O(1)"
+  - condition: "loop_count=1 and no_recursion"
+    time: "O(n)"
+  - condition: "loop_count=2 and nested"
+    time: "O(n²)"
+  - condition: "loop_count=2 and not_nested"
+    time: "O(n)"
+  - condition: "loop_count>=3"
+    time: "O(n²) ~ O(n³)"
+  - condition: "has_recursion"
+    time: "O(2ⁿ) 待确认（递归）"
+
+# 触发策略
+trigger:
+  auto: true
+  condition: "len(code.strip()) > 10"
+  priority: 1

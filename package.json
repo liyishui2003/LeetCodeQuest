@@ -1,0 +1,145 @@
+{
+  "name": "CleanLeetCode",
+  "version": "1.0.0",
+  "description": "A cross-platform desktop application for LeetCode practice with AI features",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "bash start.sh",
+    "build": "webpack --config webpack.config.js",
+    "dist": "npm run build && electron-builder",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "start:server": "node server/index.js",
+    "start:ai": "cd server/ai && python3 ai_server.py",
+    "dev:ai": "cd server/ai && python3 -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload",
+    "dev": "concurrently --names \"WEBPACK,SERVER,AI,ELECTRON\" --prefix-colors \"cyan,green,magenta,yellow\" \"webpack --config webpack.config.js --watch\" \"node server/index.js\" \"cd server/ai && python3 -m uvicorn api:app --host 0.0.0.0 --port 8000 --reload\" \"wait-on dist/index.html && electron .\""
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.1.0",
+    "@anthropic-ai/sdk": "^0.9.0",
+    "antd": "^6.0.1",
+    "better-sqlite3": "^9.2.0",
+    "dagre": "^0.8.5",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^8.0.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^7.9.6",
+    "react-simple-code-editor": "^0.14.1",
+    "react-syntax-highlighter": "^16.1.0",
+    "reactflow": "^11.10.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "@types/dagre": "^0.7.53",
+    "babel-loader": "^10.0.0",
+    "concurrently": "^9.2.1",
+    "css-loader": "^7.1.2",
+    "electron": "^27.3.11",
+    "electron-builder": "^24.0.0",
+    "electron-reload": "^2.0.0-alpha.1",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.6.5",
+    "nodemon": "^3.1.14",
+    "style-loader": "^4.0.0",
+    "wait-on": "^8.0.5",
+    "webpack": "^5.0.0",
+    "webpack-cli": "^4.10.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "author": "y1shui/Fuzhou University",
+  "license": "MIT",
+  "build": {
+    "appId": "com.y1shui.leetcodequest",
+    "productName": "LeetCodeQuest",
+    "copyright": "Copyright © 2025 y1shui",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "server",
+        "filter": [
+          "**/*",
+          "!ai/**",
+          "!*.log"
+        ]
+      }
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "src/renderer/assets/icon.icns",
+      "category": "public.app-category.education",
+      "darkModeSupport": false
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/renderer/assets/icon.ico"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/renderer/assets/icon.png",
+      "category": "Education"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerLanguages": [
+        "en_US",
+        "zh_CN"
+      ],
+      "language": "2052"
+    },
+    "dmg": {
+      "title": "LeetCodeQuest",
+      "contents": [
+        {
+          "x": 410,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 130,
+          "y": 150,
+          "type": "file"
+        }
+      ]
+    }
+  }
+}

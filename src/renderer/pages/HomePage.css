@@ -1,0 +1,273 @@
+/* Windows 2003 桌面背景 — 大幅减少蓝色留白 */
+.retro-desktop {
+  width: 100vw;
+  height: 100vh;
+  background: #2958a6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Tahoma', 'Microsoft YaHei', sans-serif;
+  overflow: hidden;
+  position: relative;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+/* 主窗口容器 — 占满几乎全部空间 */
+.retro-window {
+  width: 100%;
+  height: 100%;
+  background: #ece9d8;
+  border: 3px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 标题栏 */
+.window-title-bar {
+  height: 30px;
+  background: linear-gradient(180deg, #444444 0%, #333333 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  color: white;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.title-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.window-icon {
+  font-size: 14px;
+}
+
+.window-title {
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.title-bar-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.title-button {
+  width: 21px;
+  height: 21px;
+  background: #d4d0c8;
+  border: 1px solid;
+  border-color: #fff #000 #000 #fff;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-button:active {
+  border-color: #000 #fff #fff #000;
+}
+
+.title-button.close {
+  background: #e81123;
+  color: white;
+}
+
+/* 菜单栏 */
+.menu-bar {
+  height: 24px;
+  background: #ece9d8;
+  border-bottom: 1px solid #919b9c;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.menu-item {
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: #316ac5;
+  color: white;
+}
+
+/* 工具栏 */
+.toolbar {
+  height: 36px;
+  background: #ece9d8;
+  border-bottom: 1px solid #919b9c;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  gap: 2px;
+}
+
+.tool-button {
+  width: 28px;
+  height: 28px;
+  background: #d4d0c8;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.tool-button:hover {
+  background: #e8e5d8;
+}
+
+.tool-button:active {
+  border-color: #808080 #fff #fff #808080;
+}
+
+.toolbar-separator {
+  width: 1px;
+  height: 24px;
+  background: #808080;
+  margin: 0 4px;
+}
+
+/* 内容区 */
+.window-content {
+  flex: 1;
+  background: white;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+  margin: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 状态栏 */
+.status-bar {
+  height: 24px;
+  background: #ece9d8;
+  border-top: 1px solid #fff;
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  padding: 0 4px;
+}
+
+.status-section {
+  padding: 0 8px;
+  border-right: 1px solid #808080;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-section:last-child {
+  border-right: none;
+  margin-left: auto;
+}
+
+.status-icon {
+  font-size: 12px;
+}
+
+/* 图例面板 */
+.legend-panel {
+  position: absolute;
+  top: 60px;
+  right: 30px;
+  width: 150px;
+  background: #ece9d8;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.legend-title-bar {
+  height: 20px;
+  background: #808080;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+}
+
+.legend-content {
+  padding: 10px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 11px;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #000;
+}
+
+.legend-color.unlocked {
+  background: #1a1a1a;
+}
+
+.legend-color.locked {
+  background: #aaa;
+}
+
+.legend-color.solved {
+  background: #444;
+}
+
+/* 加载界面 */
+.retro-loading {
+  width: 100vw;
+  height: 100vh;
+  background: #008080;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-window {
+  width: 320px;
+  height: 120px;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #000 #000 #fff;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.loading-title-bar {
+  height: 24px;
+  background: #333333;
+  color: white;
+  font-weight: bold;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.loading-content {
+  padding: 20px;
+  text-align: center;
+}
+
+.hourglass {
+  font-size: 32px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0%, 49% { transform: rotate(0deg); }
+  50%, 100% { transform: rotate(180deg); }
+}

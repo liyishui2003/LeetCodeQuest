@@ -1,0 +1,170 @@
+/* DashboardPage - Windows 2003 风格 */
+
+.dashboardContainer {
+  width: 100%;
+  height: 100%;
+  background: #abafb3;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* 标题栏 */
+.titleBar {
+  height: 26px;
+  background: linear-gradient(180deg, #444444 0%, #333333 100%);
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.titleIcon {
+  font-size: 14px;
+}
+
+.titleText {
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);
+  flex: 1;
+}
+
+.refreshBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 4px;
+  color: #fff;
+}
+
+.refreshBtn:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* 内容滚动区 */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  background: #ece9d8;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* 加载中 */
+.loadingBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  gap: 12px;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 12px;
+  color: #333;
+}
+
+.hourglass {
+  font-size: 32px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0%, 49% { transform: rotate(0deg); }
+  50%, 100% { transform: rotate(180deg); }
+}
+
+/* 第一行：4个数字卡片 */
+.statsRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+/* 两列并排 */
+.twoColRow {
+  display: flex;
+  gap: 8px;
+}
+
+.twoColRow > .panel {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 通用面板 */
+.panel {
+  background: #d4d0c8;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+}
+
+.panelTitle {
+  height: 22px;
+  background: #808080;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  font-family: 'Tahoma', sans-serif;
+}
+
+.panelBody {
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid;
+  border-color: #808080 #fff #fff #808080;
+  margin: 2px;
+}
+
+/* 知识点网格 */
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 16px;
+}
+
+/* 成就徽章行 */
+.badgeRow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 滚动条 */
+.content::-webkit-scrollbar {
+  width: 16px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: #d4d0c8;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: #d4d0c8;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: #c0c0c0;
+}
+
+.content::-webkit-scrollbar-button {
+  background: #d4d0c8;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+  height: 16px;
+}

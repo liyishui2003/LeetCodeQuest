@@ -1,0 +1,54 @@
+# Skill: edge-case-checker（边界条件检测）
+# 对应工具函数: tool_check_edge_cases()
+# 触发条件: 用户消息或错误信息中含边界相关关键词
+
+name: check_edge_cases
+display_name: "边界条件检测"
+description: "检测代码中边界条件的覆盖情况，如空输入、负数、单元素、溢出、空指针"
+version: "1.0"
+
+parameters:
+  - name: code
+    type: string
+    required: true
+    desc: "待检测的代码字符串"
+
+output_schema:
+  tool: string
+  covered: array          # 已覆盖的边界项列表
+  missing: array          # 未覆盖的边界项列表
+  score: string           # 如 "3/5"
+  suggestion: string      # 给用户的建议摘要
+
+# 检测维度（每个维度对应一个正则规则）
+detection_dimensions:
+  empty_input:
+    display: "空输入检查"
+    pattern: "len\\s*\\(\\s*\\w+\\s*\\)\\s*==\\s*0|not\\s+\\w+|isEmpty|\\.length\\s*==\\s*0|== null|is None"
+    desc: "是否处理空数组/空字符串/None 输入"
+
+  negative_numbers:
+    display: "负数处理"
+    pattern: "<\\s*0|>=\\s*0|abs\\s*\\(|Math\\.abs|negative"
+    desc: "是否处理负数输入"
+
+  single_element:
+    display: "单元素"
+    pattern: "len\\s*\\(\\s*\\w+\\s*\\)\\s*==\\s*1|length\\s*==\\s*1|== 1"
+    desc: "是否处理只有一个元素的情况"
+
+  overflow_guard:
+    display: "溢出保护"
+    pattern: "INT_MAX|Integer\\.MAX|Long\\.|2\\s*\\*\\*\\s*31|overflow"
+    desc: "是否防范整数溢出（Java/C++ 必要，Python 不限）"
+
+  null_check:
+    display: "空指针/None"
+    pattern: "is None|is not None|!= null|== null|if\\s+not\\s+\\w+|if\\s+\\w+\\s+is"
+    desc: "是否检查空指针或 None"
+
+# 触发关键词
+trigger:
+  keywords: ["边界", "测试", "空", "none", "null", "负数", "0", "单个", "edge"]
+  match_fields: ["user_message", "error_type"]
+  priority: 2

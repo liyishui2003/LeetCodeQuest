@@ -1,0 +1,96 @@
+.splitPane {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.horizontal {
+  flex-direction: row;
+}
+
+.vertical {
+  flex-direction: column;
+}
+
+.pane {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.divider {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 10;
+  transition: background 0.15s;
+}
+
+.horizontal .divider {
+  width: 5px;
+  cursor: col-resize;
+  margin: 0 -1px;
+  background: #d4d0c8;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+}
+
+.vertical .divider {
+  height: 5px;
+  cursor: row-resize;
+  margin: -1px 0;
+  background: #d4d0c8;
+  border-top: 1px solid #ffffff;
+  border-bottom: 1px solid #808080;
+}
+
+.divider:hover,
+.dividerActive {
+  background: #444444;
+  border-color: #444444;
+}
+
+/* 拖拽时在分割线中间显示一个小凸起 */
+.horizontal .divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 16px;
+  background: #a0a0a0;
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.horizontal .divider:hover::after,
+.horizontal .dividerActive::after {
+  opacity: 1;
+  background: #ffffff;
+}
+
+.vertical .divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 2px;
+  background: #a0a0a0;
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.vertical .divider:hover::after,
+.vertical .dividerActive::after {
+  opacity: 1;
+  background: #ffffff;
+}
